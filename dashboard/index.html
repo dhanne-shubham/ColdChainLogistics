@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cold Chain Logistics Dashboard for real-time monitoring of pharmaceutical shipments.">
+    <title>Cold Chain Logistics Control Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="blob-bg"></div>
+    <div class="blob-bg-2"></div>
+    <div class="container">
+        <header>
+            <h1>Cold Chain Transport Hub</h1>
+            <p>Real-time Pharmaceutical Shipment Tracking & Edge Intelligence</p>
+        </header>
+
+        <main>
+            <section aria-labelledby="fleet-heading">
+                <h2 id="fleet-heading">Active Fleet Telemetry</h2>
+                <div class="cards-grid" id="telemetry-grid">
+                    <!-- Cards will be injected by app.js -->
+                </div>
+            </section>
+
+            <section aria-labelledby="alerts-heading">
+                <h2 id="alerts-heading">System Alerts</h2>
+                <div class="alerts-container" id="alerts-container">
+                    <!-- Alerts injected here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Cold Chain Logistics Backend Architecture (SQS, Lambda, DynamoDB, API GW)
+
+Resources:
+  TelemetryTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: ColdChainTelemetry
+      AttributeDefinitions:
+        - AttributeName: truck_id
+          AttributeType: S
+        - AttributeName: timestamp
+          AttributeType: N
+      KeySchema:
+        - AttributeName: truck_id
+          KeyType: HASH
+        - AttributeName: timestamp
+          KeyType: RANGE
+      BillingMode: PAY_PER_REQUEST
+
+  AlertsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: ColdChainAlerts
+      AttributeDefinitions:
+        - AttributeName: truck_id
+          AttributeType: S
+        - AttributeName: timestamp
+          AttributeType: N
+      KeySchema:
+        - AttributeName: truck_id
+          KeyType: HASH
+        - AttributeName: timestamp
+          KeyType: RANGE
+      BillingMode: PAY_PER_REQUEST
+
+  ProcessingQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: ColdChainIngestQueue
+      VisibilityTimeout: 30
+
+  BackendFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: app.handler
+      Runtime: python3.11
+      CodeUri: .
+      Timeout: 10
+      Environment:
+        Variables:
+          TELEMETRY_TABLE: !Ref TelemetryTable
+          ALERTS_TABLE: !Ref AlertsTable
+          QUEUE_URL: !Ref ProcessingQueue
+      Policies:
+        - SQSSendMessagePolicy:
+            QueueName: !GetAtt ProcessingQueue.QueueName
+        - DynamoDBCrudPolicy:
+            TableName: !Ref TelemetryTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref AlertsTable
+      Events:
+        IngestApi:
+          Type: Api
+          Properties:
+            Path: /api/ingest
+            Method: post
+        DashboardApi:
+          Type: Api
+          Properties:
+            Path: /api/dashboard/data
+            Method: get
+        CorsApi:
+          Type: Api
+          Properties:
+            Path: /{proxy+}
+            Method: options
+        SQSQueueEvent:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt ProcessingQueue.Arn
+            BatchSize: 10
+
+Outputs:
+  ApiUrl:
+    Description: "API Gateway endpoint URL"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/"
