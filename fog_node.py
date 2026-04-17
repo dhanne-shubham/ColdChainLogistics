@@ -5,8 +5,8 @@ import threading
 
 app = Flask(__name__)
 
-# Cloud Backend URL (We'll mock this for now, or use AWS API Gateway later)
-CLOUD_BACKEND_URL = "http://127.0.0.1:8000/api/ingest"
+# Cloud Backend URL (Live AWS API)
+CLOUD_BACKEND_URL = "https://qvi6w16iad.execute-api.us-east-1.amazonaws.com/Prod/api/ingest"
 
 # Storage
 truck_data = {}

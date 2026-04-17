@@ -33,4 +33,4 @@ jobs:
 
       - name: Deploy SAM Application
         working-directory: aws
-        run: sam deploy --stack-name ColdChainBackend --resolve-s3 --capabilities CAPABILITY_IAM
+        run: sam deploy --stack-name ColdChainBackend --resolve-s3 --capabilities CAPABILITY_IAM --no-fail-on-empty-changeset

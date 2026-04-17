@@ -1,4 +1,4 @@
-const API_URL = 'http://127.0.0.1:8000/api/dashboard/data'; // Mock Cloud Backend
+const API_URL = 'https://qvi6w16iad.execute-api.us-east-1.amazonaws.com/Prod/api/dashboard/data'; // AWS Live Backend
 
 async function fetchDashboardData() {
     try {
